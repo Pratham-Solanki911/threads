@@ -1,0 +1,78 @@
+{
+  "generated_for": "Threads v0.1 — Heterogeneous Big-Architect + Small-Coder Swarm Comparison",
+  "cached_raw_files": {
+    "aider_polyglot_leaderboard": "benchmarks/aider_polyglot_leaderboard.yml (68 official entries)",
+    "bigcodebench_leaderboard": "benchmarks/bigcodebench_baselines.json (202 official entries)",
+    "humaneval_plus_tasks": "benchmarks/humaneval_plus_tasks.json (12 real tasks)"
+  },
+  "big_plus_small_and_agentic_baselines": [
+    {
+      "framework": "Aider (Architect/Editor)",
+      "combo": "QwQ-32B (Architect) + Qwen2.5-Coder-Instruct (Editor)",
+      "benchmark": "Aider Polyglot (225 multi-lang tasks)",
+      "pass_rate_1_pct": 9.8,
+      "pass_rate_2_pct": 26.2,
+      "cost_usd": 0.0,
+      "parallelism": "Sequential (1 task / 1 editor turn)",
+      "notes": "Closest open-weight Big+Small Architect/Editor combo; no empirical complexity gate or RO test lock."
+    },
+    {
+      "framework": "Aider (Architect/Editor)",
+      "combo": "DeepSeek-R1 (Architect) + Claude-3.5-Sonnet (Editor)",
+      "benchmark": "Aider Polyglot (225 multi-lang tasks)",
+      "pass_rate_1_pct": 27.1,
+      "pass_rate_2_pct": 64.0,
+      "cost_usd": 13.29,
+      "parallelism": "Sequential"
+    },
+    {
+      "framework": "Aider (Architect/Editor)",
+      "combo": "o3 (high) + GPT-4.1",
+      "benchmark": "Aider Polyglot (225 multi-lang tasks)",
+      "pass_rate_1_pct": 34.8,
+      "pass_rate_2_pct": 78.2,
+      "cost_usd": 17.55,
+      "parallelism": "Sequential"
+    },
+    {
+      "framework": "Agentless (UIUC, arXiv:2407.01489)",
+      "combo": "Structured pipeline (Localize -> Repair -> Validate)",
+      "benchmark": "SWE-bench Lite (300 issues)",
+      "resolve_rate_pct": 32.0,
+      "cost_per_task_usd": "0.34 - 0.70",
+      "parallelism": "Sampled patch voting; fixed pipeline"
+    },
+    {
+      "framework": "SWE-agent (Princeton)",
+      "combo": "Autonomous ACI ReAct loop",
+      "benchmark": "SWE-bench Lite (300 issues)",
+      "resolve_rate_pct": "18.0 - 23.0 (base)",
+      "cost_per_task_usd": "1.59 - 2.51",
+      "parallelism": "Strictly sequential loop"
+    },
+    {
+      "framework": "AutoCodeRover (NUS)",
+      "combo": "AST localization + patch loop",
+      "benchmark": "SWE-bench Lite (300 issues)",
+      "resolve_rate_pct": "19.0 - 22.3 (base)",
+      "cost_per_task_usd": "0.43 - 0.50",
+      "parallelism": "Sequential"
+    },
+    {
+      "framework": "MinionS (Stanford, arXiv:2502.15964)",
+      "combo": "Cloud Frontier Planner + Local 7B/8B Parallel Workers",
+      "benchmark": "FinanceBench / LongHealth / QASPER",
+      "frontier_accuracy_retention_pct": 97.9,
+      "cloud_cost_reduction_x": 5.7,
+      "parallelism": "Parallel local subtasks"
+    },
+    {
+      "framework": "LLMCompiler (UC Berkeley)",
+      "combo": "DAG Planner + Parallel Task Fetching Unit vs ReAct",
+      "benchmark": "HotpotQA / Multi-tool ParallelQA",
+      "latency_speedup_x": "1.4 - 3.7",
+      "token_cost_reduction_x": "up to 6.7",
+      "parallelism": "DAG topological waves"
+    }
+  ]
+}

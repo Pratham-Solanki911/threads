@@ -1,0 +1,8 @@
+{
+  "name": "threads-sdk",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript SDK for the Threads Rust concurrent agent runtime",
+  "type": "module",
+  "main": "index.ts",
+  "types": "index.ts"
+}

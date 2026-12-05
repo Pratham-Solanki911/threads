@@ -1,0 +1,9 @@
+/target
+benchmarks/threads_bundle.tar.gz
+benchmarks/polyglot_hard/
+benchmarks/humaneval_plus_tasks.json
+.threads_stage/
+threads_profile*.json
+__pycache__/
+*.pyc
+.DS_Store

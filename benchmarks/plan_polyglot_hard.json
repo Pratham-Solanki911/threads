@@ -1,0 +1,167 @@
+{
+  "name": "aider_polyglot_hard_8_threads",
+  "max_workers": 4,
+  "workspace_dir": "/content/threads_ws",
+  "jobs": [
+    {
+      "id": "book_store",
+      "depends_on": [],
+      "task_type": "dp_optimization",
+      "high_risk": false,
+      "owned_files": ["book_store.py"],
+      "read_only_files": ["book_store_test.py"],
+      "prompt": "Implement `total(basket: list[int]) -> int` in `book_store.py` (prices in cents).\nContract:\n- Each book costs 800 cents. Discounts for distinct books in a group: 1->0%, 2->5%, 3->10%, 4->20%, 5->25%.\n- CRITICAL EDGE CASE: Greedy largest-group fails on [1,1,2,2,3,3,4,5]: two groups of 4 (2*2560=5120) beat 5+3 (3000+2160=5160).\n- Use memoized recursion / DP over sorted non-zero book-count tuples (at most 5 titles) trying group sizes k in 1..=len(counts) by subtracting 1 from the k largest counts.\n- Return integer cents (0 for empty basket).",
+      "visible_test_cmd": "python3 -m unittest book_store_test.py",
+      "held_out_test_cmd": null,
+      "perf_budget": {
+        "max_time_ms": 5000,
+        "max_mem_kb": null,
+        "scaling_cmd": null,
+        "n_small": 10,
+        "n_large": 100,
+        "max_time_complexity": "ONLogN"
+      },
+      "max_retries": 1
+    },
+    {
+      "id": "bowling",
+      "depends_on": [],
+      "task_type": "state_machine",
+      "high_risk": false,
+      "owned_files": ["bowling.py"],
+      "read_only_files": ["bowling_test.py"],
+      "prompt": "Implement `class BowlingGame` in `bowling.py` with `__init__()`, `roll(self, pins: int)`, and `score(self) -> int`.\nContract:\n- 10 frames. Raise `ValueError` on: pins < 0 or pins > 10; rolling after game is over; frame sum > 10 in frames 1-9; in frame 10 after a strike, two bonus rolls summing > 10 unless the first bonus roll was itself a strike (10); calling `score()` before game is complete.\n- Strike = 10 + next 2 rolls; Spare = 10 + next 1 roll; Open = sum of 2 rolls.\n- Track rolls and current frame state strictly so invalid 10th-frame bonus rolls are rejected immediately in `roll()`.",
+      "visible_test_cmd": "python3 -m unittest bowling_test.py",
+      "held_out_test_cmd": null,
+      "perf_budget": {
+        "max_time_ms": 5000,
+        "max_mem_kb": null,
+        "scaling_cmd": null,
+        "n_small": 10,
+        "n_large": 100,
+        "max_time_complexity": "ON"
+      },
+      "max_retries": 1
+    },
+    {
+      "id": "dominoes",
+      "depends_on": [],
+      "task_type": "graph_search",
+      "high_risk": false,
+      "owned_files": ["dominoes.py"],
+      "read_only_files": ["dominoes_test.py"],
+      "prompt": "Implement `can_chain(dominoes: list[tuple[int, int]]) -> list[tuple[int, int]] | None` in `dominoes.py`.\nContract:\n- Return `[]` for empty input. For 1 domino `(a, b)`, return `[(a, b)]` iff `a == b` else `None`.\n- Find an Eulerian circuit using ALL dominoes (each may be flipped `(a,b)->(b,a)`) such that consecutive dominoes share touching numbers AND the last domino's right matches the first domino's left.\n- Return `None` if impossible (odd-degree vertex or disconnected non-empty components).\n- Use Hierholzer's algorithm or backtracking with degree+connectivity pre-check so duplicate stones and self-loops `(x, x)` work cleanly.",
+      "visible_test_cmd": "python3 -m unittest dominoes_test.py",
+      "held_out_test_cmd": null,
+      "perf_budget": {
+        "max_time_ms": 5000,
+        "max_mem_kb": null,
+        "scaling_cmd": null,
+        "n_small": 10,
+        "n_large": 100,
+        "max_time_complexity": "ONLogN"
+      },
+      "max_retries": 1
+    },
+    {
+      "id": "forth",
+      "depends_on": [],
+      "task_type": "interpreter",
+      "high_risk": false,
+      "owned_files": ["forth.py"],
+      "read_only_files": ["forth_test.py"],
+      "prompt": "Implement `class StackUnderflowError(Exception)` and `evaluate(input_data: list[str]) -> list[int]` in `forth.py`.\nContract:\n- Case-insensitive Forth interpreter supporting integers (including negatives), `+`, `-`, `*`, `/` (integer truncation toward zero or floor? Python `//` — check: Exercism Forth uses `int(a / b)` or `a // b`; raise `ZeroDivisionError('divide by zero')` on division by 0), `dup`, `drop`, `swap`, `over`.\n- Raise `StackUnderflowError('Insufficient number of items in stack')` when stack lacks operands.\n- Word definitions `: name body ;`: `name` cannot be an integer (raise `ValueError('illegal operation')`). CRITICAL: Resolve body tokens EAGERLY at definition time (snapshot existing user-word definitions, NOT late-binding) so redefining a word does NOT alter earlier definitions, and a word can redefine itself using its previous definition.\n- Undefined word raises `ValueError('undefined operation')`.",
+      "visible_test_cmd": "python3 -m unittest forth_test.py",
+      "held_out_test_cmd": null,
+      "perf_budget": {
+        "max_time_ms": 5000,
+        "max_mem_kb": null,
+        "scaling_cmd": null,
+        "n_small": 10,
+        "n_large": 100,
+        "max_time_complexity": "ON"
+      },
+      "max_retries": 1
+    },
+    {
+      "id": "poker",
+      "depends_on": [],
+      "task_type": "domain_rules",
+      "high_risk": false,
+      "owned_files": ["poker.py"],
+      "read_only_files": ["poker_test.py"],
+      "prompt": "Implement `best_hands(hands: list[str]) -> list[str]` in `poker.py`.\nContract:\n- Each hand is a space-separated string of 5 cards like `'4S 5S 7H 8D JC'` (ranks `2-10, J, Q, K, A`, suits `S, H, D, C`).\n- Rank hands with a comparable tuple `(category, *tiebreakers)` from highest to lowest: 8=Straight Flush, 7=Four of a Kind, 6=Full House, 5=Flush, 4=Straight, 3=Three of a Kind, 2=Two Pair, 1=One Pair, 0=High Card.\n- CRITICAL EDGE CASE: Ace-low straight `A-2-3-4-5` has high card `5` (rank values `[5,4,3,2,1]`), losing to `2-3-4-5-6`.\n- Return ALL hands tied for the maximum rank tuple, preserving input strings.",
+      "visible_test_cmd": "python3 -m unittest poker_test.py",
+      "held_out_test_cmd": null,
+      "perf_budget": {
+        "max_time_ms": 5000,
+        "max_mem_kb": null,
+        "scaling_cmd": null,
+        "n_small": 10,
+        "n_large": 100,
+        "max_time_complexity": "ONLogN"
+      },
+      "max_retries": 1
+    },
+    {
+      "id": "react",
+      "depends_on": [],
+      "task_type": "reactive_graph",
+      "high_risk": false,
+      "owned_files": ["react.py"],
+      "read_only_files": ["react_test.py"],
+      "prompt": "Implement `class InputCell` and `class ComputeCell` in `react.py`.\nContract:\n- `InputCell(initial_value)` exposes `.value` property with getter & setter.\n- `ComputeCell(inputs, compute_function)` computes `compute_function([c.value for c in inputs])`, exposes `.value`, `add_callback(cb)`, `remove_callback(cb)` (removing a non-existent callback must NOT raise).\n- CRITICAL GLITCH-FREE PROPAGATION: On `input_cell.value = new_val`, update ALL downstream `ComputeCell`s in topological order (so diamond dependencies see consistent values, never firing callbacks on intermediate/glitch states). Fire callbacks ONLY ONCE per affected cell AND ONLY if its final value differs from its pre-update value.",
+      "visible_test_cmd": "python3 -m unittest react_test.py",
+      "held_out_test_cmd": null,
+      "perf_budget": {
+        "max_time_ms": 5000,
+        "max_mem_kb": null,
+        "scaling_cmd": null,
+        "n_small": 10,
+        "n_large": 100,
+        "max_time_complexity": "ON"
+      },
+      "max_retries": 1
+    },
+    {
+      "id": "rest_api",
+      "depends_on": [],
+      "task_type": "stateful_api",
+      "high_risk": false,
+      "owned_files": ["rest_api.py"],
+      "read_only_files": ["rest_api_test.py"],
+      "prompt": "Implement `class RestAPI` in `rest_api.py` using ONLY Python stdlib (`json` module — NEVER import Flask/FastAPI) with `__init__(self, database=None)`, `get(self, url, payload=None)`, `post(self, url, payload=None)` returning JSON strings.\nContract:\n- `database` is `{'users': [{'name': str, 'owes': {other: float}, 'owed_by': {other: float}, 'balance': float}, ...]}`.\n- `GET /users`: if `payload` JSON has `{'users': [names]}`, filter to those users; always sort returned `'users'` list alphabetically by `'name'`.\n- `POST /add` with `{'user': name}`: add user with empty `owes`/`owed_by` and `balance: 0.0`, return that user's JSON.\n- `POST /iou` with `{'lender': L, 'borrower': B, 'amount': A}`: net out mutual debts so `L` and `B` NEVER appear in both `owes` and `owed_by` simultaneously (delete zero entries), update `balance = sum(owed_by) - sum(owes)`, and return `{'users': [sorted L and B]}`.",
+      "visible_test_cmd": "python3 -m unittest rest_api_test.py",
+      "held_out_test_cmd": null,
+      "perf_budget": {
+        "max_time_ms": 5000,
+        "max_mem_kb": null,
+        "scaling_cmd": null,
+        "n_small": 10,
+        "n_large": 100,
+        "max_time_complexity": "ONLogN"
+      },
+      "max_retries": 1
+    },
+    {
+      "id": "sgf_parsing",
+      "depends_on": [],
+      "task_type": "recursive_parser",
+      "high_risk": false,
+      "owned_files": ["sgf_parsing.py"],
+      "read_only_files": ["sgf_parsing_test.py"],
+      "prompt": "Implement `class SgfTree` (keep exact `__init__`, `__eq__`, `__ne__` from starter) and `parse(input_string: str) -> SgfTree` in `sgf_parsing.py`.\nContract:\n- SGF grammar: `Tree := '(' Node+ Tree* ')'`; `Node := ';' Property*`; `Property := Key Value+`; `Key := [A-Z]+` (uppercase ASCII only); `Value := '[' text ']'`.\n- Raise `ValueError('tree missing')` if input doesn't start with `(` or is empty; `ValueError('tree with no nodes')` for `()`; `ValueError('property must be in uppercase')` for lowercase key; `ValueError('properties without delimiter')` if key not followed by `[`.\n- Escaping inside `[...]`: `\\` followed by `\\n` is removed (line continuation); `\\` followed by any other whitespace (`\\t`) becomes `' '`; `\\` followed by any other char outputs that char literally; unescaped whitespace (`\\t`, `\\r`, etc.) except `\\n` converts to `' '` (unescaped `\\n` is preserved as `\\n`).",
+      "visible_test_cmd": "python3 -m unittest sgf_parsing_test.py",
+      "held_out_test_cmd": null,
+      "perf_budget": {
+        "max_time_ms": 5000,
+        "max_mem_kb": null,
+        "scaling_cmd": null,
+        "n_small": 10,
+        "n_large": 100,
+        "max_time_complexity": "ON"
+      },
+      "max_retries": 1
+    }
+  ]
+}
