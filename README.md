@@ -1,6 +1,14 @@
 # Threads
 
-**An OS-inspired Rust concurrency runtime for heterogeneous LLM coding swarms.**
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-Edition_2024-f97316.svg)](Cargo.toml)
+[![Tests](https://img.shields.io/badge/Tests-9%2F9_Passing-22c55e.svg)](#quick-start)
+[![Leak Audit](https://img.shields.io/badge/Leak_Audit-0_Leaks-22c55e.svg)](#systems-guarantees)
+[![Mode](https://img.shields.io/badge/Mode-Non--Agentic_Contracts-ef4444.svg)](#system-architecture)
+[![MCP](https://img.shields.io/badge/MCP-Stdio_Server-0ea5e9.svg)](#5-expose-as-a-stdio-mcp-server)
+[![SDKs](https://img.shields.io/badge/SDKs-Python_%7C_TypeScript-8b5cf6.svg)](#sdk-usage)
+
+**An OS-inspired, non-agentic Rust concurrency runtime for contract-based local + frontier coding swarms.**
 
 > **Engineering Write-Up:** [prathamsolanki.space/notes/threads](https://prathamsolanki.space/notes/threads/)  
 > **Core Rule:** *Don't do something you can't do.*
